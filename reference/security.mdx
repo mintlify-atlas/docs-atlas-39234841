@@ -1,0 +1,55 @@
+---
+title: 'iCopy security policy and data privacy overview'
+description: 'Which iCopy versions receive security patches, how to report a vulnerability, and what network activity iCopy performs during update checks.'
+---
+
+iCopy is a local-first utility. It reads media from your iPod and writes it to your Mac. It does not run background processes, contact analytics services, or transmit your files anywhere. This page documents the security support policy, how to report an issue, and exactly what network activity iCopy performs.
+
+## Supported versions
+
+Security patches are applied only to the latest major release. Older versions receive no further updates.
+
+| Version | Security patches |
+|---|---|
+| 1.5 and above | Supported |
+| 1.4 and below | Not supported |
+
+<Warning>
+If you are running iCopy 1.4 or earlier, update to 1.5 immediately. Older versions will not receive fixes for any security issues discovered in the future.
+</Warning>
+
+## Reporting a vulnerability
+
+If you discover a security issue in iCopy, open an issue on the [iCopy GitHub repository](https://github.com/B1naryN1nja/iCopy). Describe the issue clearly and include steps to reproduce it. The maintainer reviews issues promptly and will respond as quickly as possible.
+
+<Note>
+There is no private disclosure channel at this time. All vulnerability reports should be filed as GitHub issues.
+</Note>
+
+## What iCopy does with your data
+
+iCopy accesses only the files you point it at — the contents of your iPod's `iPod_Control/Music`, `Photos`, and `Recordings` folders. It does not copy, upload, or cache any of those files outside of the export actions you explicitly trigger.
+
+| Action | What iCopy does |
+|---|---|
+| Reads music, photos, voice memos | Reads from the iPod volume; displays in-app only |
+| Exports a file | Copies the selected file to a location you choose |
+| Transcribes a voice memo | Passes audio to Apple's on-device Speech Recognition; no data leaves your Mac |
+| Checks for updates | Fetches a plain-text version number from GitHub Pages |
+| Downloads an update | Downloads `iCopy2.zip` from GitHub Pages to your Downloads folder |
+
+iCopy performs **no** telemetry, analytics, crash reporting, or background network activity beyond the two update-related requests listed above.
+
+## Update check privacy
+
+The version check makes a single `GET` request to:
+
+```
+https://jbluebird.github.io/iCopy/version.txt
+```
+
+This request fetches a plain-text file containing the current version number. No headers, identifiers, or usage data are attached to the request. GitHub Pages logs standard web server access logs (IP address, timestamp, user agent) as part of their normal infrastructure — iCopy itself sends nothing beyond the HTTP request.
+
+## License
+
+iCopy is released under the **MIT License**. You are free to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the software, subject to including the original copyright notice and license text. See the repository for the full license text.

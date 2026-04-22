@@ -1,0 +1,61 @@
+---
+title: 'iPod models supported by iCopy: Classic, Nano, Shuffle'
+description: 'iCopy supports iPod Classic, Nano, and Shuffle on macOS Big Sur and later. Learn how detection works, iPod Touch limitations, and platform requirements.'
+---
+
+iCopy is designed for the classic family of iPods — devices that mount as external storage volumes on macOS. When you plug in a supported iPod, iCopy scans the mounted volume for the standard iPod filesystem layout and loads your content automatically.
+
+## Confirmed compatible devices
+
+The following models have been tested and confirmed to work with iCopy:
+
+<CardGroup cols={3}>
+  <Card title="iPod Classic" icon="hard-drive" href="/reference/supported-formats">
+    Hard drive-based iPods (1st–6th generation). Full support for music, photos, and voice memos.
+  </Card>
+  <Card title="iPod Nano" icon="music" href="/reference/supported-formats">
+    Flash-based Nano models. Detected and loaded the same way as the Classic.
+  </Card>
+  <Card title="iPod Shuffle" icon="shuffle" href="/reference/supported-formats">
+    Shuffle models that mount as storage volumes. Music transfer is supported.
+  </Card>
+</CardGroup>
+
+## How detection works
+
+When iCopy launches, it scans all mounted volumes for the standard iPod filesystem layout:
+
+| Path on volume | Content type |
+|---|---|
+| `/Volumes/<name>/iPod_Control/Music` | Music tracks |
+| `/Volumes/<name>/Photos` | Synced photos |
+| `/Volumes/<name>/Recordings` | Voice memos |
+
+If the `iPod_Control/Music` folder is present, iCopy recognises the volume as an iPod and loads its content. Photos and voice memos are loaded when their respective folders exist.
+
+<Tip>
+If your iPod is not detected automatically, click **Scan for iPods** in the toolbar. You can also use **Import Folder** to manually point iCopy at the `iPod_Control/Music` folder on the volume.
+</Tip>
+
+## iPod Touch
+
+iPod Touch uses a different filesystem structure and does not expose its media as a standard mounted volume. As a result, iCopy does not currently support iPod Touch.
+
+<Note>
+Support for iPod Touch is on the feature request list and may arrive in a future release, potentially via a companion helper app. See [Requests.md](https://github.com/B1naryN1nja/iCopy) for the latest status.
+</Note>
+
+## Platform support
+
+iCopy is a native macOS app and runs on macOS Big Sur (11.0) and later, on both Apple Silicon and Intel Macs.
+
+| Platform | Support |
+|---|---|
+| macOS (Apple Silicon) | Supported from v1.0 |
+| macOS (Intel) | Supported from v1.2 |
+| Windows | Not supported |
+| Linux | Not supported |
+
+<Info>
+Windows and Linux ports are feature requests tracked in the project repository but have no confirmed release timeline.
+</Info>

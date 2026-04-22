@@ -1,0 +1,90 @@
+---
+title: 'How to transfer music from your iPod with iCopy'
+description: 'Copy MP3, M4A, AAC, and WAV tracks off any iPod to your Mac without iTunes. Browse by artist and album, preview tracks, and export with clean filenames.'
+---
+
+iCopy scans your connected iPod for music files and presents them in a familiar artist → album browser. You can preview any track before copying, select individual songs or grab everything at once, and iCopy will write each file to your chosen folder with a readable filename.
+
+## Auto-detection
+
+When you open iCopy and select **Music** from the sidebar, the app immediately searches every volume under `/Volumes` for the folder `iPod_Control/Music`. If it finds a match, the status bar shows "iPod found: \<volume name\>" and your library loads automatically.
+
+If no iPod is detected at launch, click **Scan for iPods** in the toolbar at any time to retry detection.
+
+<Note>
+If your iPod mounts under an unusual volume name or the auto-scan misses it, use **Import Folder** to open a folder picker and point iCopy directly at your `iPod_Control/Music` directory (or any folder containing audio files).
+</Note>
+
+## The music library view
+
+Once tracks are loaded, the library is displayed grouped by **artist**, then by **album**. Each album section shows:
+
+- Album artwork (80×80 px) pulled from the file's embedded metadata, or a placeholder iPod icon if none is present
+- The album title (bold) and artist name beneath it
+- A list of tracks belonging to that album
+
+Each track row contains a circle checkbox on the left and a play button on the right.
+
+<Note>
+When a track has no embedded title tag, iCopy falls back to the filename (without extension) as the display title. Tracks with no artist or album metadata are grouped under "Unknown Artist" and "Unknown Album".
+</Note>
+
+## Previewing tracks with the mini player
+
+Click the **play button** (▶) on any track row to start playback. The mini player appears above the track list and shows:
+
+- Album artwork (40×40 px) or a placeholder if unavailable
+- Track title and artist name
+- A seek slider with elapsed time on the left and remaining time on the right
+- **Skip back 10 s** and **skip forward 10 s** buttons
+- A **play/pause** toggle
+- A **volume slider**
+- A **loop toggle** — when enabled, the track restarts automatically when it ends
+
+The mini player persists until you stop playback or close the app.
+
+## Searching your library
+
+Use the search field in the top-right corner to filter tracks. iCopy matches your query against the track **title**, **artist**, and **album** simultaneously, so you can search for a song name, an artist, or an album title. The library updates as you type.
+
+## Selecting tracks
+
+Click the circle on any track row to select it — the circle fills with a checkmark. Click it again to deselect. You can select tracks across multiple artists and albums freely; the selection persists while you browse and search.
+
+## Exporting music
+
+<Steps>
+  <Step title="Select tracks (or prepare to copy all)">
+    Check the circle next to each track you want to export. To export your entire library, you can skip selection entirely and use **Copy All** in the next step.
+  </Step>
+  <Step title="Click Copy Selected or Copy All">
+    - **Copy Selected** — exports only the tracks you checked. The button is disabled if nothing is selected.
+    - **Copy All** — exports every track in the loaded library, regardless of your current search filter.
+  </Step>
+  <Step title="Choose a destination folder">
+    A folder picker opens. Select or create a folder on your Mac where the files should be saved. iCopy will create the folder if it does not already exist.
+  </Step>
+  <Step title="Wait for the copy to complete">
+    iCopy copies files in the background. The status bar updates to "Copied N track(s)." when done. If a file with the same name already exists in the destination, iCopy overwrites it.
+  </Step>
+</Steps>
+
+### Output filename format
+
+Each exported file is named using the pattern:
+
+```
+Artist - Title.ext
+```
+
+For example, a track by "Daft Punk" titled "One More Time" stored as an `.mp3` becomes:
+
+```
+Daft Punk - One More Time.mp3
+```
+
+Any forward slashes (`/`) in the artist name or title are replaced with dashes to produce a valid filename.
+
+## Manual fallback
+
+If iCopy cannot detect your iPod automatically, click **Import Folder** to select any folder containing audio files. iCopy accepts `.mp3`, `.m4a`, `.aac`, and `.wav` files. The library view and all export features work identically whether the source was auto-detected or selected manually.

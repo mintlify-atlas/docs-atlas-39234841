@@ -1,0 +1,53 @@
+---
+title: 'Music, photo, and voice memo formats iCopy supports'
+description: 'Full list of audio, image, and recording formats that iCopy reads from your iPod — MP3, M4A, HEIC, CAF, and more — with metadata notes and limitations.'
+---
+
+iCopy reads media directly from the iPod's filesystem and supports the formats that iTunes and the iPod firmware use natively. The sections below list every supported format per content type, along with notes on metadata and known limitations.
+
+## Music
+
+iCopy scans the `iPod_Control/Music` folder and loads all tracks whose file extension matches the list below. Metadata — including title, artist, album name, and album artwork — is read via `AVAsset` on the fly.
+
+| Format | Extension | Notes |
+|---|---|---|
+| MP3 | `.mp3` | Most common iPod format; full ID3 tag support |
+| MPEG-4 Audio | `.m4a` | AAC audio in an MPEG-4 container; iTunes default |
+| AAC | `.aac` | Raw AAC stream; title and artist read when available |
+| WAV | `.wav` | Uncompressed audio; metadata support varies by file |
+
+<Note>
+iCopy reads track metadata using `AVAsset`. If a track shows no title or artist, the file's tags may be missing or encoded in an unsupported format.
+</Note>
+
+## Photos
+
+iCopy loads photos from the `/Photos` folder on the iPod volume. This folder is only present if you previously synced photos to the iPod through iTunes.
+
+| Format | Extension | Notes |
+|---|---|---|
+| JPEG | `.jpg`, `.jpeg` | Standard compressed photo format |
+| PNG | `.png` | Lossless; used for screenshots and graphics |
+| GIF | `.gif` | Animated and static GIF files |
+| HEIC | `.heic` | High-efficiency format from modern iOS devices |
+| TIFF | `.tiff` | High-quality lossless format |
+| BMP | `.bmp` | Windows bitmap; uncompressed |
+
+<Warning>
+`.ithmb` files — Apple's proprietary thumbnail format stored in `iPod_Control/Artwork` — are **not** supported. These files contain raw, stripped-down image data and cannot be exported as usable photos by iCopy.
+</Warning>
+
+## Voice memos
+
+Voice memos are loaded from the `/Recordings` folder. This folder exists only if you recorded memos directly on the iPod.
+
+| Format | Extension | Notes |
+|---|---|---|
+| MPEG-4 Audio | `.m4a` | Default recording format on most iPod models |
+| WAV | `.wav` | Uncompressed; recorded on some older models |
+| AAC | `.aac` | Compressed audio stream |
+| Core Audio Format | `.caf` | Apple's container format; used internally on some devices |
+
+<Tip>
+iCopy can transcribe voice memos using Apple's on-device Speech Recognition. To enable transcription, go to **System Settings → Privacy & Security → Speech Recognition** and allow iCopy.
+</Tip>

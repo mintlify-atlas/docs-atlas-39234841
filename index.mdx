@@ -1,97 +1,64 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "iCopy: get your music off old iPods without iTunes"
+description: "iCopy is a free native macOS app that transfers music, photos, and voice memos from old iPods to your Mac — no iTunes, no account, no cloud required."
 ---
 
-## Setting up
+iCopy is a lightweight macOS utility built for anyone who still has music, photos, or voice memos stuck on an old iPod. Plug in your iPod, and iCopy instantly finds your media — organized by artist, album, and date — so you can preview and export exactly what you want.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Download iCopy and get it running on your Mac in under a minute
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Connect your iPod and export your first tracks in three steps
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Transfer music" icon="music" href="/guides/music">
+    Browse, preview, and copy tracks organized by artist and album
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Transfer photos" icon="image" href="/guides/photos">
+    Export photos from your iPod grouped by month
   </Card>
-</Columns>
+  <Card title="Voice memos" icon="microphone" href="/guides/voice-memos">
+    Copy recordings and transcribe them with Apple Speech
+  </Card>
+  <Card title="Supported devices" icon="circle-info" href="/reference/supported-devices">
+    See which iPod models work with iCopy
+  </Card>
+</CardGroup>
 
-## Create beautiful pages
+## How it works
 
-Everything you need to create world-class documentation.
+iCopy reads directly from your iPod's file system — the same `iPod_Control` folder that iTunes used internally. There are no accounts, no cloud uploads, and no background processes. Everything happens locally on your Mac.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+<Steps>
+  <Step title="Download and open iCopy">
+    Download the latest release and open `iCopy.app`. macOS Big Sur (11) or later is required.
+  </Step>
+  <Step title="Plug in your iPod">
+    Connect your iPod via USB. iCopy automatically detects it and loads your media library.
+  </Step>
+  <Step title="Select what you want">
+    Switch between Music, Photos, and Voice Memos in the sidebar. Select individual items or grab everything at once.
+  </Step>
+  <Step title="Choose a destination and export">
+    Click **Copy Selected** or **Copy All**, pick a folder on your Mac, and iCopy transfers your files.
+  </Step>
+</Steps>
 
-## Need inspiration?
+## What iCopy transfers
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<CardGroup cols={3}>
+  <Card title="Music" icon="headphones">
+    MP3, M4A, AAC, and WAV files with artist, album, and artwork metadata
+  </Card>
+  <Card title="Photos" icon="camera">
+    JPEG, PNG, HEIC, TIFF, GIF, and BMP images, grouped by month
+  </Card>
+  <Card title="Voice memos" icon="waveform">
+    M4A, WAV, AAC, and CAF recordings with optional speech transcription
+  </Card>
+</CardGroup>
+
+<Note>
+  iCopy is a one-way transfer tool — it reads from your iPod and writes to your Mac. It never modifies files on your iPod.
+</Note>

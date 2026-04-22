@@ -1,80 +1,78 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Get started: export your first iPod tracks with iCopy"
+description: "Connect your iPod, let iCopy detect your library, select the tracks you want, and copy them to your Mac — the full workflow takes under two minutes."
 ---
 
-## Get started in three steps
+This page walks you through your first complete export — from plugging in your iPod to finding the copied files on your Mac. iCopy handles the heavy lifting: it scans your iPod automatically, organizes your library by artist and album, and exports files with clean, readable filenames.
 
-Get your documentation site running locally and make your first customization.
+## Export your music
 
-### Step 1: Set up your local environment
+<Steps>
+  <Step title="Plug in your iPod">
+    Connect your iPod to your Mac using its USB cable. macOS will mount it as a disk volume — you may see it appear in Finder's sidebar under **Locations**.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Note>
+      iCopy reads from the iPod's file system directly. You do not need to trust or sync the device through Finder or iTunes.
+    </Note>
+  </Step>
+  <Step title="Open iCopy and wait for detection">
+    Launch iCopy. It automatically scans all mounted volumes for an `iPod_Control/Music` folder. When it finds your iPod, your music library loads in the main window, organized by artist and album with album art.
 
-### Step 2: Deploy your changes
+    A progress indicator appears while the library is loading — this usually takes a few seconds, but larger libraries (10,000+ tracks) may take longer.
+  </Step>
+  <Step title="If your iPod isn't detected automatically">
+    If iCopy shows an empty state after loading:
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    - Click **Scan for iPods** in the toolbar to re-run automatic detection. This is useful if you plugged in your iPod after iCopy was already open.
+    - If detection still fails, click **Import Folder** to select your iPod's music folder manually. In the file picker, navigate to your iPod's volume (listed under **Locations** in Finder) and select the `iPod_Control/Music` folder.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    <Tip>
+      On some older iPods, the `iPod_Control` folder may be hidden. In the Finder file picker, press **Shift + Command + .** to toggle hidden files.
+    </Tip>
+  </Step>
+  <Step title="Browse and search your library">
+    Your library appears organized by artist and album in the main list. Each row shows the track title and its original filename.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    Use the **search bar** at the top of the window to filter by track name, artist, or album. Results update as you type.
+  </Step>
+  <Step title="Select the tracks you want">
+    Click the circle checkbox to the left of any track to select it. You can select as many tracks as you want across different artists and albums.
 
-### Step 3: Go live
+    If you want everything, skip selection entirely — the **Copy All** button exports your full library regardless of what's checked.
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    <Tip>
+      You can preview a track before copying it. Click the play button on any row to listen in the built-in media player.
+    </Tip>
+  </Step>
+  <Step title="Copy to your Mac">
+    When you're ready to export:
 
-## Next steps
+    - Click **Copy Selected** to export only the tracks you checked.
+    - Click **Copy All** to export everything in the current view.
 
-Now that you have your docs running, explore these key features:
+    iCopy opens a folder picker. Choose a destination folder on your Mac and confirm. Files are exported immediately with the naming format `Artist - Title.ext` (for example, `The Beatles - Come Together.mp3`).
+  </Step>
+</Steps>
+
+## Transfer photos and voice memos
+
+Music is the default view, but iCopy also handles photos and voice memos from the same window.
+
+Click **Photos** or **Voice Memos** in the sidebar to switch categories. The same workflow applies — browse your content, select what you want, and click **Copy Selected** or **Copy All**.
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Transfer photos" icon="image" href="/guides/photos">
+    Export JPEG, PNG, HEIC, TIFF, GIF, and BMP images grouped by date.
+  </Card>
+  <Card title="Transfer voice memos" icon="microphone" href="/guides/voice-memos">
+    Copy recordings and optionally transcribe them with Apple's on-device speech recognition.
+  </Card>
 </CardGroup>
 
+## What to expect after export
+
+Your exported files land in the folder you selected. Music files keep their original format and extension. Filenames follow the `Artist - Title.ext` pattern, so they're easy to import into any music app.
+
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  iCopy never modifies, moves, or deletes files on your iPod. If something goes wrong during export, your iPod's files are always intact.
 </Note>

@@ -1,0 +1,49 @@
+---
+title: 'How to transfer photos from your iPod with iCopy'
+description: 'Export JPG, PNG, HEIC, and other photos off an iPod to your Mac. Browse a timeline grid grouped by month and copy individual shots at once.'
+---
+
+iCopy locates the photo library on your iPod and displays every image in a scrollable timeline, organised by the month each photo was taken. You can tap thumbnails to select individual images, search by filename, and export your selection to any folder on your Mac.
+
+## Auto-detection
+
+When you select **Photos** from the sidebar, iCopy scans every mounted volume for a folder named `Photos` at the root of the volume. If it finds one, the status bar shows "Photos folder found: \<volume name\>" and the grid loads automatically.
+
+If nothing is found, the status bar reads "No Photos folder found. Select manually." Click **Scan for iPods** in the toolbar to retry detection after re-connecting your device.
+
+<Note>
+iCopy recognises the following image formats: **JPG / JPEG**, **PNG**, **GIF**, **HEIC**, **TIFF**, and **BMP**. Files in any other format are skipped during the scan.
+</Note>
+
+## The timeline grid view
+
+Loaded photos appear in a responsive grid of **100×100 px thumbnails**, grouped into sections by month and year (for example, "March 2007"). Months are sorted from most recent to oldest. Each thumbnail shows the image content and its filename in a caption below.
+
+## Selecting photos
+
+Click any thumbnail to select it. A filled checkmark badge appears in the top-right corner of selected thumbnails. Click the thumbnail again to deselect it. You can select photos from multiple months in a single session.
+
+## Searching photos
+
+Use the search field in the top-right corner to filter the grid by **filename**. The grid updates as you type, hiding any photo whose filename does not contain your query. Deselections and selections made while searching are preserved when you clear the filter.
+
+## Exporting photos
+
+<Steps>
+  <Step title="Select the photos you want to export">
+    Click each thumbnail you want to copy. Selected thumbnails display a filled checkmark badge. There is no "select all" button; use the search filter to narrow the grid before selecting if you have a large library.
+  </Step>
+  <Step title="Click Copy Selected">
+    **Copy Selected** in the toolbar becomes active as soon as at least one photo is selected. Click it to open the destination folder picker.
+  </Step>
+  <Step title="Choose a destination folder">
+    Select or create a folder on your Mac. iCopy copies each selected photo into that folder using its original filename. If a file with the same name already exists, iCopy overwrites it.
+  </Step>
+  <Step title="Wait for the copy to finish">
+    iCopy copies files in the background. The status bar updates to "Copied N photo(s)." when the operation is complete.
+  </Step>
+</Steps>
+
+## Manual fallback
+
+If iCopy cannot find the `Photos` folder automatically, click **Import Folder** to open a folder picker and point iCopy at any directory containing images. The timeline grid and all selection and export features work identically with a manually selected folder.

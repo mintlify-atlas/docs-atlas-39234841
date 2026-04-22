@@ -1,0 +1,71 @@
+---
+title: 'Keeping iCopy up to date: automatic and manual updates'
+description: 'How iCopy checks for new releases on launch, how to trigger a manual check, and the step-by-step process to apply an update. Includes full version history.'
+---
+
+iCopy includes a built-in update system that checks for new releases on launch and lets you download them with a single click. Updates are distributed as a zip archive and require a brief manual step to replace the old app.
+
+## How automatic update checks work
+
+Every time iCopy opens, it fetches the current version number from a plain-text file hosted on GitHub Pages:
+
+```
+https://jbluebird.github.io/iCopy/version.txt
+```
+
+iCopy reads the first line of that file and compares it to the version embedded in the running app (`1.5` as of the latest release). If the remote version is higher, iCopy shows an **Update Available** alert automatically.
+
+<Note>
+The version check only downloads a small plain-text file. No personal data, usage metrics, or device identifiers are sent. See [Security](/reference/security) for details.
+</Note>
+
+## Manually checking for updates
+
+You can trigger a version check at any time without restarting the app.
+
+1. Click the **Update iCopy** button in the toolbar.
+2. iCopy contacts the version endpoint and displays the result in the update panel.
+3. If an update is available, click **Download and Install Update** to proceed.
+
+## What happens when an update is found
+
+When you confirm the download, iCopy:
+
+1. Downloads `iCopy2.zip` from `https://jbluebird.github.io/h/iCopy2.zip` into your **Downloads** folder.
+2. Extracts the archive in place, producing `iCopy.app` inside **Downloads**.
+3. Sets the executable bit on the app binary automatically.
+4. Shows a confirmation alert telling you the new version is ready.
+
+## Completing the update
+
+The update requires one manual step — replacing the old copy of iCopy with the new one.
+
+<Steps>
+  <Step title="Open your Downloads folder">
+    Open Finder and navigate to your **Downloads** folder. You will see `iCopy.app` and `iCopy2.zip` there.
+  </Step>
+  <Step title="Quit the current iCopy">
+    Quit iCopy if it is still running. You cannot replace a running app.
+  </Step>
+  <Step title="Move the new iCopy to Applications">
+    Drag `iCopy.app` from **Downloads** into your **Applications** folder. When prompted, click **Replace** to overwrite the old version.
+  </Step>
+  <Step title="Launch the updated app">
+    Open iCopy from **Applications**. If macOS blocks the app with a Gatekeeper warning, right-click the app icon and select **Open**, then confirm.
+  </Step>
+</Steps>
+
+<Tip>
+You can delete `iCopy2.zip` from Downloads after the update is complete.
+</Tip>
+
+## Version history
+
+| Version | Architecture | Highlights |
+|---|---|---|
+| **1.5** *(latest)* | Silicon + Intel | macOS Big Sur compatibility; progress view for loading music, photos, and memos; manual **Scan for iPods** button; help button temporarily removed |
+| 1.4 | Silicon + Intel | Added in-app help button for new users |
+| 1.3 | Silicon + Intel | Updated and improved internal update system |
+| 1.2 | Silicon + Intel | Intel Mac support; first version with the update feature |
+| 1.1 | Silicon | macOS 13 (Ventura) and later support |
+| 1.0 | Silicon | Original release; required macOS 15 (Sequoia) and Apple Silicon |

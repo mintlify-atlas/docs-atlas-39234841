@@ -1,0 +1,71 @@
+{
+  "projectType": "general",
+  "projectName": "iCopy",
+  "projectDescription": "A native macOS app that lets you transfer music, photos, and voice memos off old iPods without iTunes.",
+  "theme": "almond",
+  "primaryColor": "#E05A3A",
+  "lightColor": "#F5EDE8",
+  "darkColor": "#2C1810",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Using iCopy",
+            "pages": [
+              "guides/music",
+              "guides/photos",
+              "guides/voice-memos"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/supported-devices",
+              "reference/supported-formats",
+              "reference/updates",
+              "reference/troubleshooting",
+              "reference/security"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Auto-detect connected iPods by scanning /Volumes for iPod_Control/Music",
+    "Browse music organized by artist and album with album art display",
+    "Preview tracks with built-in mini player (play, pause, seek, volume, loop)",
+    "Copy selected tracks or all tracks to a chosen destination folder",
+    "Transfer photos grouped by month with thumbnail grid view",
+    "Export voice memos with optional Apple Speech transcription",
+    "Manual folder import as fallback if iPod is not auto-detected",
+    "Built-in update checker with one-click download and install",
+    "Native SwiftUI app — no iTunes, no background processes, no network calls"
+  ],
+  "publicApiSurface": [
+    "autoDetectiPod() — scans /Volumes for iPod_Control/Music directory",
+    "autoDetectPhotos() — scans /Volumes for Photos directory",
+    "autoDetectVoiceMemos() — scans /Volumes for Recordings directory",
+    "selectMediaFolder() — opens NSOpenPanel to manually pick a media folder",
+    "loadTracks(from:) — recursively loads mp3/m4a/aac/wav files with metadata",
+    "loadPhotos(from:) — recursively loads jpg/jpeg/png/gif/heic/tiff/bmp files",
+    "loadVoiceMemos(from:) — recursively loads m4a/wav/aac/caf recordings",
+    "copySelectedTracks() — copies user-selected tracks to a chosen folder",
+    "copyAllTracks() — copies all loaded tracks to a chosen folder",
+    "copySelectedPhotos() — copies selected photos to a chosen folder",
+    "copySelectedVoiceMemos() — copies selected voice memos to a chosen folder",
+    "play(track:) — plays a track using AVAudioPlayer",
+    "stopPlayback() — stops the current track",
+    "transcribeVoiceMemo(_:) — transcribes a voice memo using Apple Speech framework"
+  ]
+}

@@ -1,0 +1,79 @@
+---
+title: 'Troubleshooting iPod detection and transfer issues in iCopy'
+description: 'Fix the most common iCopy issues: iPod not detected, missing tracks or photos, macOS Gatekeeper blocks, transcription errors, and failed updates.'
+---
+
+Most issues with iCopy come down to how the iPod mounts on macOS, where the media folders are located, or macOS security settings. Work through the relevant section below before opening a support issue.
+
+<AccordionGroup>
+  <Accordion title="iPod not detected automatically">
+    iCopy looks for the `iPod_Control/Music` folder on any mounted volume. If your iPod is not shown after launch, try the following:
+
+    1. Make sure the iPod is plugged in and mounted. Open Finder and confirm the iPod appears in the sidebar under **Locations**.
+    2. Click **Scan for iPods** in the iCopy toolbar to trigger a fresh scan of all mounted volumes.
+    3. If the scan still fails, click **Import Folder** and manually navigate to the `iPod_Control/Music` folder on the iPod volume (for example, `/Volumes/iPod/iPod_Control/Music`).
+
+    <Note>
+    iPod Touch is not supported. It uses a different filesystem structure and does not mount as a standard volume. See [Supported Devices](/reference/supported-devices) for details.
+    </Note>
+  </Accordion>
+
+  <Accordion title="No tracks found after detection">
+    If iCopy detects the iPod but shows no music:
+
+    - The iPod may not have had music synced to it. Open the `iPod_Control/Music` folder in Finder and confirm there are audio files present.
+    - The music files may use an unsupported format. iCopy reads `.mp3`, `.m4a`, `.aac`, and `.wav` files only. See [Supported Formats](/reference/supported-formats).
+    - The folder structure may differ from what iCopy expects. Try **Import Folder** to point directly at the music directory.
+  </Accordion>
+
+  <Accordion title="Photos not appearing">
+    iCopy loads photos from the `/Photos` folder on the iPod volume. This folder is only created when you sync photos through iTunes.
+
+    - Open Finder, navigate to the iPod volume, and look for a folder named `Photos`. If it is not there, photos were never synced to this iPod.
+    - iCopy does not support `.ithmb` thumbnail files found in `iPod_Control/Artwork`. Only the formats listed on the [Supported Formats](/reference/supported-formats) page are readable.
+  </Accordion>
+
+  <Accordion title="Voice memos not appearing">
+    Voice memos live in the `/Recordings` folder on the iPod volume. This folder is only present if you recorded memos directly on the iPod.
+
+    - Open Finder and check whether a `Recordings` folder exists on the iPod volume. If it is absent, no memos were recorded on this device.
+    - If the folder exists but iCopy shows nothing, the files may use an extension iCopy does not recognise. See [Supported Formats](/reference/supported-formats) for the full list.
+  </Accordion>
+
+  <Accordion title="App blocked by Gatekeeper on first launch">
+    macOS Gatekeeper may prevent iCopy from opening because it was downloaded from the internet rather than the Mac App Store.
+
+    1. Do **not** double-click the app — this triggers the block.
+    2. Right-click (or Control-click) `iCopy.app` in Finder and select **Open**.
+    3. In the dialog that appears, click **Open** again to confirm.
+
+    macOS remembers this choice and will open iCopy normally from that point on.
+
+    <Warning>
+    If macOS says the app is damaged and should be moved to the Trash, you may need to clear the quarantine attribute. Open Terminal and run:
+
+    ```bash
+    xattr -cr /Applications/iCopy.app
+    ```
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Transcription failing or unavailable">
+    iCopy uses Apple's on-device Speech Recognition to transcribe voice memos. Transcription can fail for several reasons:
+
+    - **Permission not granted:** Go to **System Settings → Privacy & Security → Speech Recognition** and make sure iCopy is allowed.
+    - **Speech Recognition unavailable:** Apple's speech model requires an internet connection for initial setup on some macOS versions. Ensure your Mac is online and try again.
+    - **Unsupported language:** The transcription engine works best with English. Results may vary for other languages.
+  </Accordion>
+
+  <Accordion title="Update not applying correctly">
+    If the update downloaded but the new version does not appear in Applications:
+
+    1. Open your **Downloads** folder in Finder and locate `iCopy.app`.
+    2. Quit any running instance of iCopy.
+    3. Drag `iCopy.app` from Downloads to **Applications** and click **Replace** when prompted.
+    4. If macOS blocks the newly downloaded app, right-click it and select **Open**, then confirm.
+
+    See the full step-by-step process on the [Updates](/reference/updates) page.
+  </Accordion>
+</AccordionGroup>

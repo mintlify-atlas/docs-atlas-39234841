@@ -1,0 +1,85 @@
+---
+title: 'Transfer and transcribe voice memos from your iPod'
+description: 'Copy M4A, WAV, AAC, and CAF voice recordings off an iPod to your Mac, then transcribe any memo locally using Apple Speech — no cloud required.'
+---
+
+iCopy locates the recordings folder on your iPod and lists every voice memo with its title, date recorded, and duration. You can select memos to copy to your Mac, and optionally run an on-device transcription on any recording using Apple's built-in Speech Recognition framework.
+
+## Auto-detection
+
+When you select **Voice Memos** from the sidebar, iCopy scans every mounted volume for a folder named `Recordings` at the root of the volume. If it finds one, the status bar shows "Voice Memos folder found: \<volume name\>" and the list loads automatically.
+
+If no folder is found, the status bar reads "No Voice Memos folder found. Select manually." Click **Scan for iPods** in the toolbar to retry after re-connecting your iPod.
+
+## The voice memos list
+
+Loaded recordings appear in a list. Each row shows:
+
+- **Title** — derived from the filename (without extension)
+- **Date recorded** — the file's creation date
+- **Duration** — total length of the recording in minutes and seconds
+
+Click any row to select it; click again to deselect. You can select multiple memos.
+
+## Searching voice memos
+
+Use the search field in the top-right corner to filter the list by **title**. The list updates as you type.
+
+## Copying voice memos
+
+<Steps>
+  <Step title="Select the memos you want to export">
+    Click each row to select it. Selected rows are highlighted. iCopy supports exporting multiple memos in one operation.
+  </Step>
+  <Step title="Click Copy Selected">
+    **Copy Selected** becomes active when at least one memo is selected. Click it to open the destination folder picker.
+  </Step>
+  <Step title="Choose a destination folder">
+    Select or create a folder on your Mac. iCopy copies each selected memo into that folder using its original filename. Existing files with the same name are overwritten.
+  </Step>
+  <Step title="Wait for the copy to finish">
+    iCopy copies files in the background. The status bar updates to "Copied N voice memo(s)." when done.
+  </Step>
+</Steps>
+
+iCopy recognises the following audio formats for voice memos: **M4A**, **WAV**, **AAC**, and **CAF**.
+
+## Transcribing a voice memo
+
+iCopy can convert any recording to text using Apple Speech Recognition, which runs entirely on your Mac.
+
+<Note>
+Transcription is performed on-device by Apple's Speech Recognition framework — no audio is sent to the cloud. Your recordings stay private.
+</Note>
+
+<Tip>
+Transcription accuracy depends on recording clarity. Memos recorded in quiet conditions with the iPod's microphone held close to the speaker will produce the best results. Background noise, low volume, or heavy accents may reduce accuracy.
+</Tip>
+
+<Steps>
+  <Step title="Right-click a memo">
+    Right-click (or Control-click) any row in the voice memos list to open the context menu.
+  </Step>
+  <Step title="Choose Transcribe">
+    Click **Transcribe** in the context menu. If this is the first time you have used transcription, macOS will prompt you to grant Speech Recognition permission — click **OK** to allow it. Without this permission, transcription cannot proceed.
+  </Step>
+  <Step title="Wait while transcription runs">
+    A progress indicator labelled "Transcribing…" appears below the list while Apple Speech processes the audio. Transcription time depends on the length of the recording; longer memos take more time.
+  </Step>
+  <Step title="Read the transcription result">
+    When transcription completes, the recognised text appears below the list under the heading "Transcription:". You can scroll the result area to read long transcriptions. Starting a new transcription on a different memo replaces the current result.
+  </Step>
+</Steps>
+
+<AccordionGroup>
+  <Accordion title="Speech Recognition permission was denied">
+    If you previously denied Speech Recognition access, go to **System Settings → Privacy & Security → Speech Recognition** and enable iCopy. Then retry transcription.
+  </Accordion>
+  <Accordion title="Transcription shows an error">
+    iCopy displays any error returned by Apple Speech below the list in red. Common causes include an unavailable speech recogniser (check your macOS language settings) or a file that cannot be read. Ensure the memo was copied successfully before attempting to transcribe it.
+  </Accordion>
+</AccordionGroup>
+
+## Manual fallback
+
+If iCopy cannot find the `Recordings` folder automatically, click **Import Folder** to select any directory containing audio files. The list view, selection, copy, and transcription features all work identically with a manually selected folder.

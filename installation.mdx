@@ -1,0 +1,91 @@
+---
+title: "Download and install iCopy on your Mac in minutes"
+description: "Download iCopy 1.5, move the app to your Applications folder, and bypass the macOS Gatekeeper prompt to start transferring iPod files right away."
+---
+
+iCopy ships as a single `.app` file — no installer, no package manager, no dependencies. The whole setup process is downloading a zip file and moving the app to your Applications folder. The steps below also walk you through opening it for the first time, which requires a brief workaround because iCopy is not notarized through Apple.
+
+## Install iCopy
+
+<Steps>
+  <Step title="Download the zip file">
+    Download the latest iCopy release zip. The current version is **1.5**, which supports both Apple Silicon and Intel Macs running macOS Big Sur (11.0) or later. The download link is available on the [iCopy GitHub repository](https://github.com/B1naryN1nja/iCopy).
+  </Step>
+  <Step title="Unzip and move to Applications">
+    Open the downloaded zip file. Drag **iCopy.app** from the resulting folder into your `/Applications` folder. You can also leave it anywhere else on your Mac if you prefer, but `/Applications` keeps it accessible from Spotlight and Launchpad.
+  </Step>
+  <Step title="Open iCopy for the first time">
+    Because iCopy is distributed outside the Mac App Store and is not notarized, macOS Gatekeeper will block it the first time you double-click it.
+
+    To open it:
+
+    1. Right-click (or Control-click) **iCopy.app** in Finder.
+    2. Select **Open** from the context menu.
+    3. In the dialog that appears, click **Open** again to confirm.
+
+    macOS remembers this choice — you only need to do this once. After the first launch, you can open iCopy normally.
+
+    <Warning>
+      If you see "iCopy.app is damaged and can't be opened", open **Terminal** and run:
+
+      ```bash
+      xattr -cr /Applications/iCopy.app
+      ```
+
+      Then try right-clicking and opening again. This clears extended attributes that macOS sometimes sets on downloads from certain browsers.
+    </Warning>
+  </Step>
+  <Step title="Verify the app opens">
+    iCopy will launch and show either your iPod library (if an iPod is already connected) or an empty state with a prompt to connect one. You're ready to go.
+  </Step>
+</Steps>
+
+## Keeping iCopy up to date
+
+iCopy has a built-in updater so you don't need to check the releases page manually.
+
+- **On launch**: iCopy checks for a new version automatically each time it opens.
+- **Manual check**: Click the **Update iCopy** button in the toolbar at any time to check immediately.
+
+When an update is available, iCopy downloads the new version to your **Downloads** folder. Quit iCopy, replace the old `.app` with the new one, and relaunch.
+
+<Tip>
+  After updating, you may need to right-click and open iCopy once more if the new version has a different code signature than the previous one.
+</Tip>
+
+## Version history
+
+<AccordionGroup>
+  <Accordion title="1.5 — Apple Silicon & Intel (latest)">
+    - Added macOS Big Sur (11.0) compatibility
+    - Added progress view while your library loads
+    - Added **Scan for iPods** button to manually re-trigger iPod detection
+    - Removed help button (will return in a future update)
+  </Accordion>
+  <Accordion title="1.4 — Apple Silicon & Intel">
+    Added help button for new users.
+  </Accordion>
+  <Accordion title="1.3 — Apple Silicon & Intel">
+    Updated the update-checking system.
+  </Accordion>
+  <Accordion title="1.2 — Apple Silicon & Intel">
+    Added Intel Mac support. Added in-app update feature.
+  </Accordion>
+  <Accordion title="1.1 — Apple Silicon">
+    Added macOS 13 Ventura support.
+  </Accordion>
+  <Accordion title="1.0 — Apple Silicon">
+    Original release. Required macOS 15 Sequoia or later.
+  </Accordion>
+</AccordionGroup>
+
+## Next step
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Plug in your iPod and walk through your first export.
+  </Card>
+  <Card title="Supported formats" icon="file" href="/reference/supported-formats">
+    See every file format iCopy can transfer.
+  </Card>
+</CardGroup>
